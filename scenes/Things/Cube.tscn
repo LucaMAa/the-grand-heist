@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://vxkhx0u5ey0q"]
+
+[ext_resource type="PackedScene" uid="uid://cpacn31vm3rpw" path="res://assets/models/props/pedestal.glb" id="1_djjnn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqvkf"]
+size = Vector3(0.94, 1.4, 0.94)
+
+[node name="Pedestal" type="StaticBody3D" unique_id=123007234]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0.5, 3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=454753914]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("BoxShape3D_dqvkf")
+
+[node name="Sketchfab_Scene" parent="." unique_id=576246220 instance=ExtResource("1_djjnn")]
+transform = Transform3D(0.1, 0, 0, 0, 0.123, 0, 0, 0, 0.1, 0, -0.41, 0)

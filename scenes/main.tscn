@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://drtg4njbnqf56"]
+
+[ext_resource type="PackedScene" uid="uid://dwllt4ptkv6wt" path="res://scenes/characters/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://vxkhx0u5ey0q" path="res://scenes/Things/Cube.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://g4qny7qeoxur" path="res://scenes/Things/PicturePickup.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://c1ypxu2sk3sj5" path="res://assets/models/props/dungeon_floor_-_low_poly_medieval_cc0.glb" id="4_jyhfs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqvkf"]
+size = Vector3(20, 1, 20)
+
+[node name="Main" type="Node3D" unique_id=1311556393]
+
+[node name="Player" parent="." unique_id=455246282 instance=ExtResource("1_ig7tw")]
+
+[node name="Cube" parent="." unique_id=123007234 instance=ExtResource("2_0wfyh")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 2, 0, 0.5, -5.338524)
+
+[node name="PicturePickup" parent="." unique_id=1855502252 instance=ExtResource("3_sugp2")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0.4272225, 2.2987192, -2.7275832)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=336989261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2052526087]
+shape = SubResource("BoxShape3D_dqvkf")
+
+[node name="dungeon_floor" parent="Floor" unique_id=1107020913 instance=ExtResource("4_jyhfs")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, -10, 0, 10)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=50738103]
